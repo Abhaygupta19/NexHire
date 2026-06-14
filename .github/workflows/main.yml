@@ -1,0 +1,30 @@
+name: NexHire CI/CD
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Backend Dependencies
+        run: cd backend && npm install
+
+      - name: Build Admin Panel
+        run: |
+          cd admin_panel
+          npm install
+          npm run build
+
+      - name: Docker Build & Push
+        run: |
+          docker build -t nexhire-backend ./backend
+          # Add push commands for your registry here

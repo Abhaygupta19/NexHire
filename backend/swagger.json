@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "NexHire API",
+    "description": "Enterprise-grade AI Job Finder API Documentation",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.nexhire.com/api/v1",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "responses": {
+          "201": { "description": "User created successfully" }
+        }
+      }
+    },
+    "/ai/chat": {
+      "post": {
+        "summary": "Chat with AI Career Coach",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "AI response generated" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
